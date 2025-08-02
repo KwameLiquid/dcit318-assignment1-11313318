@@ -13,7 +13,7 @@ namespace TicketPriceAssistant
             {
                 
                 Console.ForegroundColor = ConsoleColor.Green;
-                Console.WriteLine("\n=== MOVIE TICKET PRICE CALCULATOR ===\n".ToUpper());
+                Console.WriteLine("\n============== MOVIE TICKET PRICE CALCULATOR =====================\n".ToUpper());
                 Console.ResetColor();
 
                 Console.Write("Enter your age to check ticket price: ");
