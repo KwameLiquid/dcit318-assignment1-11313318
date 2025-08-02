@@ -12,3 +12,4 @@ C:\Users\Edem1\dcit318-assignment1\GradeCalculator\obj\Debug\net9.0\refint\Grade
 C:\Users\Edem1\dcit318-assignment1\GradeCalculator\obj\Debug\net9.0\GradeCalculator.pdb
 C:\Users\Edem1\dcit318-assignment1\GradeCalculator\obj\Debug\net9.0\GradeCalculator.genruntimeconfig.cache
 C:\Users\Edem1\dcit318-assignment1\GradeCalculator\obj\Debug\net9.0\ref\GradeCalculator.dll
+C:\Users\Edem1\dcit318-assignment1\GradeCalculator\obj\Debug\net9.0\GradeCalculator.sourcelink.json
