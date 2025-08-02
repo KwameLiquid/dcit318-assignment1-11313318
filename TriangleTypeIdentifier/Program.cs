@@ -1,26 +1,101 @@
 ﻿using System;
 
-class Program
+namespace TriangleIdentifier
 {
-    static void Main()
+    class Program
     {
-        Console.Write("Enter side A: ");
-        string? inputA = Console.ReadLine();
-        double a = inputA != null ? double.Parse(inputA) : 0;
+       
+        static string IdentifyTriangle(double a, double b, double c)
+        {
+            if (a == b && b == c)
+                return "Equilateral";
+            else if (a == b || b == c || a == c)
+                return "Isosceles";
+            else
+                return "Scalene";
+        }
 
-        Console.Write("Enter side B: ");
-        string? inputB = Console.ReadLine();
-        double b = inputB != null ? double.Parse(inputB) : 0;
+ 
+        static bool IsTriangleValid(double x, double y, double z)
+        {
+            return (x + y > z) && (y + z > x) && (x + z > y);
+        }
 
-        Console.Write("Enter side C: ");
-        string? inputC = Console.ReadLine();
-        double c = inputC != null ? double.Parse(inputC) : 0;
+        static void Main(string[] args)
+        {
+            Console.Title = "Triangle Type Identifier";
+            bool continueProgram = true;
 
-        if (a == b && b == c)
-            Console.WriteLine("Triangle is Equilateral");
-        else if (a == b || b == c || a == c)
-            Console.WriteLine("Triangle is Isosceles");
-        else
-            Console.WriteLine("Triangle is Scalene");
+            while (continueProgram)
+            {
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine("\n=== TRIANGLE TYPE IDENTIFIER ===\n".ToUpper());
+                Console.ResetColor();
+
+                try
+                {
+                    Console.Write("Enter side A: ");
+                    double sideA = Convert.ToDouble(Console.ReadLine());
+
+                    Console.Write("Enter side B: ");
+                    double sideB = Convert.ToDouble(Console.ReadLine());
+
+                    Console.Write("Enter side C: ");
+                    double sideC = Convert.ToDouble(Console.ReadLine());
+
+                    if (sideA <= 0 || sideB <= 0 || sideC <= 0)
+                    {
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("Sides must be greater than 0.");
+                    }
+                    else if (!IsTriangleValid(sideA, sideB, sideC))
+                    {
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("The sides entered cannot form a valid triangle.");
+                    }
+                    else
+                    {
+                        string triangleType = IdentifyTriangle(sideA, sideB, sideC);
+
+                        switch (triangleType)
+                        {
+                            case "Equilateral":
+                                Console.ForegroundColor = ConsoleColor.Cyan;
+                                break;
+                            case "Isosceles":
+                                Console.ForegroundColor = ConsoleColor.Yellow;
+                                break;
+                            case "Scalene":
+                                Console.ForegroundColor = ConsoleColor.Magenta;
+                                break;
+                            default:
+                                Console.ResetColor();
+                                break;
+                        }
+
+                        Console.WriteLine($"\nThe triangle is: {triangleType}");
+                    }
+                }
+                catch (FormatException)
+                {
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("Invalid input! Please enter numeric values only.");
+                }
+
+                Console.ResetColor();
+
+                Console.Write("\nPress 'R' to test another triangle or 'E' to exit: ");
+                string choice = Console.ReadLine().Trim().ToUpper();
+
+                if (choice != "R")
+                {
+                    continueProgram = false;
+                }
+
+                Console.Clear();
+            }
+
+            Console.WriteLine("Thank you for using the Triangle Type Identifier!");
+        }
     }
 }
